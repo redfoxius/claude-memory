@@ -1,7 +1,13 @@
 name: ci
+# Runs after a merge into master and by hand, not on pull requests or other branches.
 on:
   push:
-  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   unit:
